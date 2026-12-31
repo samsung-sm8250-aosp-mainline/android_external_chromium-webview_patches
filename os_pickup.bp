@@ -30,7 +30,15 @@ license {
     // large-scale-change unable to identify any license_text files
 }
 
-android_app_import {
+soong_config_module_type {
+    name: "webview_app_import",
+    module_type: "android_app_import",
+    config_namespace: "chromium_webview",
+    bool_variables: ["strip_unused_jni_arch"],
+    properties: ["strip_unused_jni_arch"],
+}
+
+webview_app_import {
     name: "webview",
     product_specific: true,
     default_dev_cert: true,
@@ -57,4 +65,11 @@ android_app_import {
         "androidx.window.extensions",
         "com.android.extensions.xr",
     ],
+    soong_config_variables: {
+        // Only for devices without 32-bit apps: Soong keeps the libraries of the
+        // first architecture alone.
+        strip_unused_jni_arch: {
+            strip_unused_jni_arch: true,
+        },
+    },
 }
